@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat buat kamu 👋</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:black;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+}
+
+#amplop{
+text-align:center;
+cursor:pointer;
+animation:melayang 2s infinite;
+}
+
+#amplop h1{
+font-size:100px;
+}
+
+#amplop h2{
+margin-top:10px;
+}
+
+@keyframes melayang{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+#kartu{
+display:none;
+width:340px;
+padding:20px;
+background:#111;
+border:2px solid white;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px white;
+}
+
+#foto{
+font-size:100px;
+margin-bottom:15px;
+}
+
+#pesan{
+font-size:25px;
+font-weight:bold;
+min-height:120px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.progress{
+width:100%;
+height:8px;
+background:#333;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.bar{
+width:0%;
+height:100%;
+background:dodgerblue;
+}
+
+#terimakasih{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+justify-content:center;
+align-items:center;
+font-size:50px;
+font-weight:bold;
+text-align:center;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="amplop" onclick="bukaSurat()">
+<h1>✉️</h1>
+<h2>Klik Suratnya!</h2>
+</div>
+
+<div id="kartu">
+
+<div id="foto">👀</div>
+
+<div id="pesan">
+Halo zilda 👋
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+</div>
+
+<div id="terimakasih">
+Terima Kasih ❤️
+</div>
+
+<script>
+
+const daftarPesan = [
+"Maaf ya kalau aku suka bikin kamu kesel, (aku emang nyebelin) 😁",
+"Kadang aku banyak salah, jadi maaf yaa 🌷",
+"Tapi aku selalu peduli sama kamu ❤️",
+"Terima kasih sudah mau berteman 😁",
+"Semoga harimu bahagia 🌹",
+"Semangat mondoknya, see you in next time (dari tahuuu) 👋"
+];
+
+function bukaSurat(){
+
+document.getElementById("amplop").style.display="none";
+document.getElementById("kartu").style.display="block";
+
+let i = 0;
+let progress = 0;
+
+const pesan = document.getElementById("pesan");
+const bar = document.getElementById("bar");
+
+let timerPesan = setInterval(() => {
+
+pesan.innerHTML = daftarPesan[i];
+i++;
+
+if(i >= daftarPesan.length){
+
+clearInterval(timerPesan);
+clearInterval(timerBar);
+
+setTimeout(() => {
+
+document.getElementById("kartu").style.display = "none";
+
+let layar = document.getElementById("terimakasih");
+layar.style.display = "flex";
+
+},3000);
+
+}
+
+},3000);
+
+let timerBar = setInterval(() => {
+
+progress++;
+
+bar.style.width = progress + "%";
+
+if(progress >= 100){
+progress = 0;
+}
+
+},180);
+
+}
+
+</script>
+
+</body>
+</html>
